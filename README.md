@@ -2,6 +2,8 @@
 
 `llm-task-bench` is a lightweight benchmark of 15 auto-graded tasks: 6 coding, 5 multi-step agent/tool-calling, and 4 reasoning. It uses only the Python standard library. Every task is checked by a local grader. There is no LLM-as-judge.
 
+**Read the full task catalog in [TASKS.md](TASKS.md).** It lists every prompt, test case, mock tool response, expected answer, and pass rule.
+
 Author: [Tom Lai](https://tomlai.io) (`@tomlai_io`)
 
 ## Quickstart
@@ -26,6 +28,8 @@ python3 analyze.py results.jsonl
 `analyze.py` takes a path to a JSONL results file. If you omit the path, it reads `results.jsonl` in the current directory. List prices in the summary table come from an optional local `models.json` dump of the OpenRouter models API. If that file is missing, the price column shows `n/a` and the rest of the report still prints.
 
 ## Tasks
+
+The complete catalog, with exact prompts and pass criteria, is in [TASKS.md](TASKS.md). Task source lives in the `tasks/` package.
 
 **Coding (6).** The model writes a Python function or class. The harness extracts the code and runs hidden unit tests.
 
