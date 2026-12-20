@@ -44,8 +44,10 @@ def rec_request(log, model, resp, dt, retries, err):
     cost=u.get("cost") or 0.0
     with lock: spend["usd"]+=cost
     ctd=u.get("completion_tokens_details") or {}
+    ptd=u.get("prompt_tokens_details") or {}
     log.append(dict(latency=dt, retries=retries, error=err, served_model=(resp or {}).get("model"), provider=(resp or {}).get("provider"),
         prompt_tokens=u.get("prompt_tokens",0), completion_tokens=u.get("completion_tokens",0), reasoning_tokens=ctd.get("reasoning_tokens",0) or 0,
+        cached_tokens=ptd.get("cached_tokens",0) or 0, cache_write_tokens=ptd.get("cache_write_tokens",0) or 0,
         cost=cost, finish=((resp or {}).get("choices") or [{}])[0].get("finish_reason")))
 
 def run_task(model, t, run):
