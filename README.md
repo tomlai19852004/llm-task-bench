@@ -59,6 +59,8 @@ The complete catalog, with exact prompts and pass criteria, is in [TASKS.md](TAS
 
 The Dec 16, 2026 comparison of DeepSeek-V4.1-Flash against other reachable models is in [results/2026-12-16-deepseek-vs-frontier/report.md](results/2026-12-16-deepseek-vs-frontier/report.md). Raw JSONL for that run is in the same folder.
 
+Each `results.jsonl` row stores the complete model response in `final_text` with no truncation. Coding rows also include `code`, the extracted Python passed to the grader, so the snippet can be run without re-parsing markdown fences. Failure `note` values keep the full grader message. The Dec 16 JSONL was written before this change, so those rows still have truncated `final_text`/`note` and no `code` field.
+
 ```bash
 python3 analyze.py results/2026-12-16-deepseek-vs-frontier/results.jsonl
 ```

@@ -56,12 +56,14 @@ def run_task(model, t, run):
         resp,dt,rt,err=call(model,msgs); rec_request(reqs,model,resp,dt,rt,err)
         text=(resp["choices"][0]["message"].get("content") or "") if resp else ""
         if t["category"]=="coding":
-            if resp: passed,note=T.run_tests(T.extract_code(text), t["tests"])
+            code=T.extract_code(text)
+            detail["code"]=code
+            if resp: passed,note=T.run_tests(code, t["tests"])
             else: note="request failed"
         else:
             if resp: passed,note=T.check_reasoning(t,text)
             else: note="request failed"
-        detail["final_text"]=text[-1500:]
+        detail["final_text"]=text
     else:
         calls=[]; text=""; failed=False
         for turn in range(MAX_TURNS):
@@ -87,8 +89,8 @@ def run_task(model, t, run):
         if failed: note="request failed"
         elif not note:
             passed,note=t["check"](calls, T.final_answer(text))
-        detail["calls"]=calls; detail["final_text"]=text[-1500:]; detail["turns"]=len(reqs)
-    row=dict(model=model, task=t["id"], category=t["category"], run=run, passed=bool(passed), note=str(note)[:300],
+        detail["calls"]=calls; detail["final_text"]=text; detail["turns"]=len(reqs)
+    row=dict(model=model, task=t["id"], category=t["category"], run=run, passed=bool(passed), note=str(note),
              requests=reqs, task_cost=sum(r["cost"] for r in reqs), ts=time.time(), **detail)
     with lock:
         outf.write(json.dumps(row)+"\n"); outf.flush()
