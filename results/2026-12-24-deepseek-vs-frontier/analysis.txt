@@ -1,0 +1,56 @@
+| Model | $/1M in / out | Pass (all) | Coding | Agent | Reasoning | Median latency | p90 latency | Output tok/s | Avg in / out tok per request (reasoning) | Avg cached / uncached in tok (% cached) | Cost per task | Cost per pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek/deepseek-v4.1-flash-1214 | 0.02 / 0.1 | 29/30 (97%) | 11/12 | 10/10 | 8/8 | 1.0s | 5.1s | 162 | 469 / 527 (446) | 143 / 325 (31%) | 0.23 m$ | 0.24 m$ |
+| z-ai/glm-5.4 | 1.4 / 4.4 | 26/30 (87%) | 11/12 | 8/10 | 7/8 | 0.8s | 1.8s | 99 | 319 / 133 (40) | 157 / 162 (49%) | 1.40 m$ | 1.62 m$ |
+| moonshotai/kimi-k3.1-pro | 0.3 / 8 | 30/30 (100%) | 12/12 | 10/10 | 8/8 | 1.2s | 3.6s | 102 | 437 / 243 (150) | 21 / 416 (5%) | 4.49 m$ | 4.49 m$ |
+| qwen/qwen4-max | 1.425 / 4.275 | 30/30 (100%) | 12/12 | 10/10 | 8/8 | 2.9s | 10.8s | 61 | 415 / 386 (207) | 49 / 366 (12%) | 3.77 m$ | 3.77 m$ |
+| x-ai/grok-4.7 | 2 / 6 | 30/30 (100%) | 12/12 | 10/10 | 8/8 | 2.1s | 23.7s | 71 | 1554 / 586 (497) | 1308 / 246 (84%) | 7.77 m$ | 7.77 m$ |
+| deepseek/deepseek-v4-pro | 0.83669 / 1.544 | 26/30 (87%) | 10/12 | 10/10 | 6/8 | 2.4s | 44.4s | 78 | 543 / 1303 (1197) | 60 / 483 (11%) | 4.65 m$ | 5.37 m$ |
+
+Cached vs uncached input tokens:
+| Model | Avg cached | Avg uncached | % cached |
+|---|---|---|---|
+| deepseek/deepseek-v4.1-flash-1214 | 143 | 325 | 31% |
+| z-ai/glm-5.4 | 157 | 162 | 49% |
+| moonshotai/kimi-k3.1-pro | 21 | 416 | 5% |
+| qwen/qwen4-max | 49 | 366 | 12% |
+| x-ai/grok-4.7 | 1308 | 246 | 84% |
+| deepseek/deepseek-v4-pro | 60 | 483 | 11% |
+
+deepseek/deepseek-v4.1-flash-1214 {'pass_': 29, 'n': 30, 'cost': 0.0070000549, 'requests': 50, 'errors': 0, 'retries': 0, 'length_cutoffs': 1, 'avg_cached_tokens': 143.36, 'avg_uncached_tokens': 325.4, 'cached_pct': 30.582814233296357, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'Perplexity': 9, 'Ionstream': 2, 'Relace': 11, 'Sail Research': 8, 'PrimeIntellect': 1, 'Morph': 12, 'Pearl Research': 1, 'Particle AI': 2, 'InferenceNet': 4}}
+z-ai/glm-5.4 {'pass_': 26, 'n': 30, 'cost': 0.04206962, 'requests': 49, 'errors': 0, 'retries': 0, 'length_cutoffs': 0, 'avg_cached_tokens': 156.73469387755102, 'avg_uncached_tokens': 161.79591836734693, 'cached_pct': 49.20553562275756, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'PrimeIntellect': 17, 'Z.AI': 1, 'Modal': 23, 'Nebius': 1, 'Friendli': 3, 'Inferact vLLM': 2, 'Mistral': 1, 'Crusoe': 1}}
+moonshotai/kimi-k3.1-pro {'pass_': 30, 'n': 30, 'cost': 0.134844043, 'requests': 50, 'errors': 0, 'retries': 0, 'length_cutoffs': 0, 'avg_cached_tokens': 20.52, 'avg_uncached_tokens': 416.04, 'cached_pct': 4.700384826827928, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'InferenceNet': 5, 'Nebius': 9, 'Doubleword': 3, 'Morph': 10, 'Inferact vLLM': 4, 'Makora': 2, 'Wafer': 1, 'PrimaLabs': 9, 'Particle AI': 2, 'Reka': 1, 'Fireworks': 1, 'Ornn': 2, 'Io Net': 1}}
+qwen/qwen4-max {'pass_': 30, 'n': 30, 'cost': 0.113018175, 'requests': 52, 'errors': 0, 'retries': 0, 'length_cutoffs': 0, 'avg_cached_tokens': 49.23076923076923, 'avg_uncached_tokens': 366.0192307692308, 'cached_pct': 11.855693974899273, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'Alibaba': 52}}
+x-ai/grok-4.7 {'pass_': 30, 'n': 30, 'cost': 0.232978, 'requests': 50, 'errors': 0, 'retries': 0, 'length_cutoffs': 0, 'avg_cached_tokens': 1308.16, 'avg_uncached_tokens': 246.12, 'cached_pct': 84.16501531255629, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'xAI': 50}}
+deepseek/deepseek-v4-pro {'pass_': 26, 'n': 30, 'cost': 0.13964247579, 'requests': 51, 'errors': 0, 'retries': 0, 'length_cutoffs': 4, 'avg_cached_tokens': 60.23529411764706, 'avg_uncached_tokens': 482.62745098039215, 'cached_pct': 11.095860723831539, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'Relace': 35, 'Alibaba': 12, 'Baidu': 4}}
+
+TOTAL cost USD 0.6696
+
+Failures:
+  z-ai/glm-5.4 agent_price_fx r1 | answer | finish: ['stop']
+  z-ai/glm-5.4 agent_stock_recover r1 | missing correct calls | finish: ['stop']
+  z-ai/glm-5.4 code_parse_duration r2 | Traceback (most recent call last):   File "/tmp/tmp79118a26/t.py", line 34, in <module>     assert parse_durat | finish: ['stop']
+  deepseek/deepseek-v4.1-flash-1214 code_parse_duration r2 | Traceback (most recent call last):   File "/tmp/tmp067q608w/t.py", line 4, in <module>     assert parse_durati | finish: ['length']
+  deepseek/deepseek-v4-pro code_semver_sort r1 | Traceback (most recent call last):   File "/tmp/tmpix1gk5fx/t.py", line 8, in <module>     assert semver_sort( | finish: ['length']
+  deepseek/deepseek-v4-pro code_parse_duration r2 | Traceback (most recent call last):   File "/tmp/tmpuyyexa_o/t.py", line 4, in <module>     assert parse_durati | finish: ['length']
+  z-ai/glm-5.4 reason_date_math r2 | got Tuesday 2029-09-26 | finish: ['stop']
+  deepseek/deepseek-v4-pro reason_date_math r1 | no ANSWER line | finish: ['length']
+  deepseek/deepseek-v4-pro reason_date_math r2 | no ANSWER line | finish: ['length']
+
+Per task pass counts:
+task | deepseek-v4.1-flash-1214 | glm-5.4 | kimi-k3.1-pro | qwen4-max | grok-4.7 | deepseek-v4-pro
+code_merge_intervals | 2 | 2 | 2 | 2 | 2 | 2
+code_parse_duration | 1 | 1 | 2 | 2 | 2 | 1
+code_lru_cache | 2 | 2 | 2 | 2 | 2 | 2
+code_top_words | 2 | 2 | 2 | 2 | 2 | 2
+code_eval_rpn | 2 | 2 | 2 | 2 | 2 | 2
+code_semver_sort | 2 | 2 | 2 | 2 | 2 | 1
+agent_order_tracking | 2 | 2 | 2 | 2 | 2 | 2
+agent_price_fx | 2 | 1 | 2 | 2 | 2 | 2
+agent_calendar | 2 | 2 | 2 | 2 | 2 | 2
+agent_docs_lookup | 2 | 2 | 2 | 2 | 2 | 2
+agent_stock_recover | 2 | 1 | 2 | 2 | 2 | 2
+reason_csv_revenue | 2 | 2 | 2 | 2 | 2 | 2
+reason_digit_sum | 2 | 2 | 2 | 2 | 2 | 2
+reason_date_math | 2 | 1 | 2 | 2 | 2 | 0
+reason_seating | 2 | 2 | 2 | 2 | 2 | 2
