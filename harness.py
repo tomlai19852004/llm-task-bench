@@ -44,8 +44,10 @@ def rec_request(log, model, resp, dt, retries, err):
     cost=u.get("cost") or 0.0
     with lock: spend["usd"]+=cost
     ctd=u.get("completion_tokens_details") or {}
+    ptd=u.get("prompt_tokens_details") or {}
     log.append(dict(latency=dt, retries=retries, error=err, served_model=(resp or {}).get("model"), provider=(resp or {}).get("provider"),
         prompt_tokens=u.get("prompt_tokens",0), completion_tokens=u.get("completion_tokens",0), reasoning_tokens=ctd.get("reasoning_tokens",0) or 0,
+        cached_tokens=ptd.get("cached_tokens",0) or 0, cache_write_tokens=ptd.get("cache_write_tokens",0) or 0,
         cost=cost, finish=((resp or {}).get("choices") or [{}])[0].get("finish_reason")))
 
 def run_task(model, t, run):
@@ -56,12 +58,14 @@ def run_task(model, t, run):
         resp,dt,rt,err=call(model,msgs); rec_request(reqs,model,resp,dt,rt,err)
         text=(resp["choices"][0]["message"].get("content") or "") if resp else ""
         if t["category"]=="coding":
-            if resp: passed,note=T.run_tests(T.extract_code(text), t["tests"])
+            code=T.extract_code(text)
+            detail["code"]=code
+            if resp: passed,note=T.run_tests(code, t["tests"])
             else: note="request failed"
         else:
             if resp: passed,note=T.check_reasoning(t,text)
             else: note="request failed"
-        detail["final_text"]=text[-1500:]
+        detail["final_text"]=text
     else:
         calls=[]; text=""; failed=False
         for turn in range(MAX_TURNS):
@@ -87,8 +91,8 @@ def run_task(model, t, run):
         if failed: note="request failed"
         elif not note:
             passed,note=t["check"](calls, T.final_answer(text))
-        detail["calls"]=calls; detail["final_text"]=text[-1500:]; detail["turns"]=len(reqs)
-    row=dict(model=model, task=t["id"], category=t["category"], run=run, passed=bool(passed), note=str(note)[:300],
+        detail["calls"]=calls; detail["final_text"]=text; detail["turns"]=len(reqs)
+    row=dict(model=model, task=t["id"], category=t["category"], run=run, passed=bool(passed), note=str(note),
              requests=reqs, task_cost=sum(r["cost"] for r in reqs), ts=time.time(), **detail)
     with lock:
         outf.write(json.dumps(row)+"\n"); outf.flush()
