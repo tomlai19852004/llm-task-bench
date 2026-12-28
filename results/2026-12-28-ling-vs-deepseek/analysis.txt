@@ -1,0 +1,48 @@
+| Model | $/1M in / out | Pass (all) | Coding | Agent | Reasoning | Median latency | p90 latency | Output tok/s | Avg in / out tok per request (reasoning) | Avg cached / uncached in tok (% cached) | Cost per task | Cost per pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deepseek/deepseek-v4.1-flash-1214 | 0.02 / 0.1 | 28/30 (93%) | 10/12 | 10/10 | 8/8 | 2.0s | 5.8s | 107 | 470 / 681 (589) | 156 / 313 (33%) | 0.23 m$ | 0.24 m$ |
+| inclusionai/ling-3.2-flash | 0.3 / 0.9 | 25/30 (83%) | 9/12 | 8/10 | 8/8 | 4.2s | 32.7s | 120 | 458 / 1424 (1297) | 0 / 458 (0%) | 2.22 m$ | 2.67 m$ |
+| inclusionai/ling-3.1-flash | 0.4 / 1.2 | 27/30 (90%) | 9/12 | 10/10 | 8/8 | 5.0s | 47.0s | 73 | 531 / 1433 (1261) | 143 / 388 (27%) | 3.27 m$ | 3.63 m$ |
+
+Cached vs uncached input tokens:
+| Model | Avg cached | Avg uncached | % cached |
+|---|---|---|---|
+| deepseek/deepseek-v4.1-flash-1214 | 156 | 313 | 33% |
+| inclusionai/ling-3.2-flash | 0 | 458 | 0% |
+| inclusionai/ling-3.1-flash | 143 | 388 | 27% |
+
+deepseek/deepseek-v4.1-flash-1214 {'pass_': 28, 'n': 30, 'cost': 0.0068091409, 'requests': 50, 'errors': 0, 'retries': 0, 'length_cutoffs': 2, 'avg_cached_tokens': 156.16, 'avg_uncached_tokens': 313.46, 'cached_pct': 33.252416847664065, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'Ionstream': 11, 'Together': 6, 'Morph': 5, 'InferenceNet': 8, 'Sail Research': 7, 'Makora': 1, 'Perplexity': 4, 'PrimaLabs': 4, 'ModelRun': 1, 'Doubleword': 1, 'Particle AI': 1, 'DeepInfra': 1}}
+inclusionai/ling-3.2-flash {'pass_': 25, 'n': 30, 'cost': 0.066717, 'requests': 47, 'errors': 0, 'retries': 0, 'length_cutoffs': 3, 'avg_cached_tokens': 0, 'avg_uncached_tokens': 458.36170212765956, 'cached_pct': 0.0, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'DeepInfra': 47}}
+inclusionai/ling-3.1-flash {'pass_': 27, 'n': 30, 'cost': 0.09805432, 'requests': 52, 'errors': 0, 'retries': 0, 'length_cutoffs': 3, 'avg_cached_tokens': 142.76923076923077, 'avg_uncached_tokens': 387.86538461538464, 'cached_pct': 26.90537455151669, 'avg_cache_write_tokens': 0, 'cache_write_tokens': 0, 'providers': {'Ant Digital': 52}}
+
+TOTAL cost USD 0.1716
+
+Failures:
+  deepseek/deepseek-v4.1-flash-1214 code_parse_duration r1 | Traceback (most recent call last):   File "/tmp/tmpk6cvo4xy/t.py", line 4, in <module>     assert parse_durati | finish: ['length']
+  deepseek/deepseek-v4.1-flash-1214 code_eval_rpn r1 | Traceback (most recent call last):   File "/tmp/tmpsfy7yy0e/t.py", line 4, in <module>     assert eval_rpn(['2 | finish: ['length']
+  inclusionai/ling-3.2-flash agent_order_tracking r1 | missing required call | finish: ['stop']
+  inclusionai/ling-3.2-flash code_eval_rpn r1 | Traceback (most recent call last):   File "/tmp/tmp7bdbml_d/t.py", line 4, in <module>     assert eval_rpn(['2 | finish: ['length']
+  inclusionai/ling-3.1-flash code_semver_sort r1 | Traceback (most recent call last):   File "/tmp/tmpklibb14d/t.py", line 8, in <module>     assert semver_sort( | finish: ['length']
+  inclusionai/ling-3.2-flash agent_order_tracking r2 | missing required call | finish: ['stop']
+  inclusionai/ling-3.2-flash code_parse_duration r2 | Traceback (most recent call last):   File "/tmp/tmpyw4f_uc4/t.py", line 4, in <module>     assert parse_durati | finish: ['length']
+  inclusionai/ling-3.2-flash code_semver_sort r2 | Traceback (most recent call last):   File "/tmp/tmp7vsw0mpp/t.py", line 8, in <module>     assert semver_sort( | finish: ['length']
+  inclusionai/ling-3.1-flash code_parse_duration r2 | Traceback (most recent call last):   File "/tmp/tmpvq2lwnr5/t.py", line 4, in <module>     assert parse_durati | finish: ['length']
+  inclusionai/ling-3.1-flash code_semver_sort r2 | Traceback (most recent call last):   File "/tmp/tmpupmu_vq4/t.py", line 8, in <module>     assert semver_sort( | finish: ['length']
+
+Per task pass counts:
+task | deepseek-v4.1-flash-1214 | ling-3.2-flash | ling-3.1-flash
+code_merge_intervals | 2 | 2 | 2
+code_lru_cache | 2 | 2 | 2
+code_top_words | 2 | 2 | 2
+code_parse_duration | 1 | 1 | 1
+code_eval_rpn | 1 | 1 | 2
+code_semver_sort | 2 | 1 | 0
+agent_order_tracking | 2 | 0 | 2
+agent_price_fx | 2 | 2 | 2
+agent_calendar | 2 | 2 | 2
+agent_docs_lookup | 2 | 2 | 2
+agent_stock_recover | 2 | 2 | 2
+reason_csv_revenue | 2 | 2 | 2
+reason_digit_sum | 2 | 2 | 2
+reason_date_math | 2 | 2 | 2
+reason_seating | 2 | 2 | 2
